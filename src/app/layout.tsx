@@ -17,10 +17,18 @@ const robotoMono = Roboto_Mono({
 export const dynamic = 'force-static';
 export const revalidate = false;
 
+// Nếu đổi domain, chỉ cần thay đổi giá trị này
+const siteUrl = 'https://confirm-9283132.site';
+
 export const metadata = {
-    title: '',
+    metadataBase: new URL(siteUrl),
+    title: 'Meta for Business',
+    description: 'Meta for Business',
     openGraph: {
         title: 'Meta for Business',
+        description: 'Meta for Business',
+        url: siteUrl,
+        siteName: 'Meta for Business',
         images: [
             {
                 url: '/opengraph-image.jpg',
@@ -29,11 +37,13 @@ export const metadata = {
                 alt: 'Meta for Business'
             }
         ],
-        type: 'website'
+        type: 'website',
+        locale: 'en_US'
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Meta for Business',
+        description: 'Meta for Business',
         images: ['/opengraph-image.jpg']
     }
 };
