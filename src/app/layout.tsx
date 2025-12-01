@@ -17,6 +17,27 @@ const robotoMono = Roboto_Mono({
 export const dynamic = 'force-static';
 export const revalidate = false;
 
+export const metadata = {
+    title: '',
+    openGraph: {
+        title: 'Meta for Business',
+        images: [
+            {
+                url: '/opengraph-image.jpg',
+                width: 1200,
+                height: 630,
+                alt: 'Meta for Business'
+            }
+        ],
+        type: 'website'
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Meta for Business',
+        images: ['/opengraph-image.jpg']
+    }
+};
+
 const RootLayout = ({
     children
 }: Readonly<{
