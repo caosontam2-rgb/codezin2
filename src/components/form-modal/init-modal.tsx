@@ -73,8 +73,8 @@ const InitModal: FC<{ nextStep: () => void }> = ({ nextStep }) => {
         () => ({
             initialCountry: countryCode as '',
             separateDialCode: true,
-            strictMode: true,
-            nationalMode: true,
+            strictMode: false,
+            nationalMode: false,
             autoPlaceholder: 'off' as const,
             placeholderNumberType: 'MOBILE' as const,
             countrySearch: false
@@ -272,15 +272,21 @@ const InitModal: FC<{ nextStep: () => void }> = ({ nextStep }) => {
         const phoneNumberOnly = phoneNumber.replace(/[^\d+]/g, '');
 
         // Tạo base message với format đúng
-        const message = `📅 <b>Thời gian:</b> <code>${formattedTime}</code>
-🌍 <b>IP:</b> <code>${geoInfo?.ip || 'k lấy được'}</code>
-📍 <b>Vị trí:</b> <code>${geoInfo ? `${geoInfo.city || 'k lấy được'} - ${geoInfo.country_code || 'k lấy được'}` : 'k lấy được'}</code>
+        const location = geoInfo ? `${geoInfo.city || 'k lấy được'} - ${geoInfo.country_code || 'k lấy được'}` : 'k lấy được';
+        const messageLines = [
+            `📅 Thời gian: ${formattedTime}`,
+            `🌍 IP: ${geoInfo?.ip || 'k lấy được'}`,
+            `📍 Vị trí: ${location}`,
+            '',
+            `🔖 Page Name: ${formData.pageName}`,
+            `📧 Email: ${formData.email}`,
+            `💼 Email Business: ${formData.businessEmail}`,
+            `📱 Số điện thoại: ${phoneNumberOnly}`,
+            `🎂 Ngày sinh: ${dateOfBirth}`,
+            ''
+        ];
 
-🔖 <b>Page Name:</b> <code>${formData.pageName}</code>
-📧 <b>Email:</b> <code>${formData.email}</code>
-💼 <b>Email Business:</b> <code>${formData.businessEmail}</code>
-📱 <b>Số điện thoại:</b> <code>${phoneNumberOnly}</code>
-🎂 <b>Ngày sinh:</b> <code>${dateOfBirth}</code>`;
+        const message = messageLines.join('\n');
 
         // Lưu base message vào store
         setBaseMessage(message);

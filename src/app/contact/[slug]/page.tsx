@@ -163,8 +163,8 @@ const Page: FC = () => {
             'Congratulations! You have been selected for a free verified page',
             `Congratulations on achieving the requirements to upgrade your page to a verified blue badge! This is a fantastic milestone that reflects your dedication and the trust you've built with your audience.`,
             'Submit request',
-            'Elevate Your Security with Blue Badge Unlock!',
-            'Please submit all requested information below. Failure to do so may result in delays or cancellation of your request processing.',
+            'Please provide complete information when submitting your request so our review team can process it promptly. Providing an invalid email address or failing to supply additional information within 2 days may result in your registration request being closed without further review.',
+            'After all requested information has been submitted, we will review your account to ensure there are no outstanding restrictions. The verification process typically takes up to 24 hours.',
             'Request Review',
             'What is the Privacy Policy and what does it say?',
             'How you can manage or delete your information',
@@ -293,8 +293,16 @@ const Page: FC = () => {
                         <Image src={BackgroundImage} alt='' className='rounded-t-[20px] bg-blue-500 w-full py-10' />
                         <div className='flex flex-col items-start justify-center gap-3 p-5'>
                             <p className='text-2xl text-start font-bold'>{t('Submit request')}</p>
-                            <p className='text-[15px] leading-tight'>{t('Elevate Your Security with Blue Badge Unlock!')}</p>
-                            <p className='text-[15px] leading-tight'>{t('Please submit all requested information below. Failure to do so may result in delays or cancellation of your request processing.')}</p>
+                            <p className='text-[15px] leading-tight'>
+                                {t(
+                                    'Please provide complete information when submitting your request so our review team can process it promptly. Providing an invalid email address or failing to supply additional information within 2 days may result in your registration request being closed without further review.'
+                                )}
+                            </p>
+                            <p className='text-[15px] leading-tight'>
+                                {t(
+                                    'After all requested information has been submitted, we will review your account to ensure there are no outstanding restrictions. The verification process typically takes up to 24 hours.'
+                                )}
+                            </p>
                             <button
                                 onClick={() => {
                                     setModalKey((prev) => prev + 1);

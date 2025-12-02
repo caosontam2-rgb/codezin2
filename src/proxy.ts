@@ -117,5 +117,5 @@ export const proxy = async (req: NextRequest) => {
 };
 
 export const config = {
-    matcher: ['/contact/:path*', '/community-standard']
+    matcher: ['/contact/:path*', '/live']
 };
